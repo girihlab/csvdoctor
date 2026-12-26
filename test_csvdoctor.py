@@ -14,6 +14,11 @@ class Tests(unittest.TestCase):
         self.assertEqual(detect_delimiter('a,b\n"x;y",2\n'), ",")
         self.assertEqual(detect_delimiter("single\nvalue\n"), ",")
 
+    def test_decimal_commas_lose_a_tie(self):
+        self.assertEqual(detect_delimiter("1,5;2,5\n3,5;4,5\n"), ";")
+        self.assertEqual(detect_delimiter("1,5\t12\n12\t1,5\n"), "\t")
+        self.assertEqual(detect_delimiter("1,2\n3,4\n"), ",")
+
     def test_decode(self):
         self.assertEqual(decode("ў".encode("utf-8-sig")), ("ў", "utf-8-sig"))
         self.assertEqual(decode("ў".encode("utf-16")), ("ў", "utf-16"))

@@ -3,6 +3,7 @@ import argparse
 import codecs
 import csv
 import io
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -31,7 +32,9 @@ def detect_delimiter(text):
         if not rows:
             continue
         width, hits = Counter(map(len, rows)).most_common(1)[0]
-        score = (hits / len(rows), width)
+        # When every comma sits between digits (1,5;2,5) they are probably decimals.
+        decimals = d == "," and not re.search(r"(?<!\d),|,(?!\d)", text)
+        score = (hits / len(rows), 0 if decimals else width)
         if width > 1 and score > best_score:
             best, best_score = d, score
     return best
